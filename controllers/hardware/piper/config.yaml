@@ -1,0 +1,51 @@
+# ROS2 Piper hardware configuration.
+# action_type is supplied by the selected RWI robot config
+# under configs/robots/piper/, not fixed in this file.
+# Match the training-data canonical55 EEF frame: both arms in left_base,
+# X=right, Y=palm_down, Z=wrist_to_fingertips, with the configured source-z TCP offset.
+eef_frame_remap: true
+# Both calibration fields are required when remapping is enabled.
+eef_tcp_offset_m: 0.12
+# Static T_left_base_right_base, calibrated from the selected /home/hp/piper episode.
+right_base_to_left_base:
+  - [0.99679656, -0.07524706, -0.02710167, 0.03388705]
+  - [0.07702101, 0.99444204, 0.07178293, -0.63903633]
+  - [0.02154959, -0.07364038, 0.99705201, 0.01608484]
+  - [0.0, 0.0, 0.0, 1.0]
+debug_sim: false
+feedback_timeout: 0.5
+# Short grace period for an automatic CAN reader reconnect before an action is
+# rejected. Long-running feedback loss still terminates the session.
+feedback_recovery_grace: 0.25
+auto_enable: true
+enable_timeout: 5.0
+# Keep the drives enabled when the RWI process exits unless explicitly requested.
+disable_on_stop: false
+# Three-camera layout.  Use the same canonical RWI view names as the
+# Astribot controller and the policy adapters.  The ROS topic names remain
+# ``/camera/{left,head,right}/...``; these are only the keys carried inside
+# ``Observation.images`` and sent to the policy.
+camera_names: ["head_camera", "left_camera", "right_camera"]
+
+# All arm topic/service names are required; there are no Python fallbacks.
+arm_config:
+  feedback_left_topic: "/joint_left"
+  feedback_right_topic: "/joint_right"
+  status_left_topic: "/arm_status_left"
+  status_right_topic: "/arm_status_right"
+  controller_left_topic: "/joint_ctrl_cmd_left"
+  controller_right_topic: "/joint_ctrl_cmd_right"
+  end_pose_left_topic: "/end_pose_stamped_left"
+  end_pose_right_topic: "/end_pose_stamped_right"
+  eef_controller_left_topic: "/pos_cmd_left"
+  eef_controller_right_topic: "/pos_cmd_right"
+  enable_left_service: "/enable_srv_left"
+  enable_right_service: "/enable_srv_right"
+
+# Every selected camera_names entry requires its img_<name>_topic.
+camera_config:
+  img_head_camera_topic: "/camera/head/color/image_raw"
+  img_left_camera_topic: "/camera/left/color/image_raw"
+  img_right_camera_topic: "/camera/right/color/image_raw"
+
+reset: {}

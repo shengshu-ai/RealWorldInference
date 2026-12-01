@@ -1,0 +1,37 @@
+{
+  "views": [
+    {"name": "cam_high", "source": "head_camera", "view_id": 0, "area": 120000, "multiple": 16},
+    {"name": "cam_left_wrist", "source": "left_camera", "view_id": 1, "area": 30000, "multiple": 16},
+    {"name": "cam_right_wrist", "source": "right_camera", "view_id": 2, "area": 30000, "multiple": 16}
+  ],
+  "latent_frames": 4,
+  "observed_frames": 1,
+  "action_steps": 24,
+  "patch_size": 1,
+  "rope_mode": "per_view",
+  "geometry_layers": [10, 12, 14, 16, 18, 20, 22, 24],
+  "geometry_size": [280, 504],
+  "action": {
+    "fields": [
+      {"name": "torso_eef", "kind": "eef_camera", "model_offset": 41},
+      {"name": "head_qpos", "kind": "relative", "model_offset": 50, "width": 2},
+      {"name": "left_eef", "kind": "eef_camera", "model_offset": 7},
+      {"name": "left_gripper", "kind": "linear", "model_offset": 16, "width": 1},
+      {"name": "right_eef", "kind": "eef_camera", "model_offset": 24},
+      {"name": "right_gripper", "kind": "linear", "model_offset": 33, "width": 1}
+    ],
+    "prediction_only_indices": [0, 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22, 23, 34, 35, 36, 37, 52, 53, 54],
+    "absolute_prediction_only_indices": [34, 35, 36, 37]
+  },
+  "rwi": {
+    "state_dim": 25,
+    "action_dim": 25,
+    "state_reference": true,
+    "prompt_template": "指令：{instruction}\n本体：Astribot S1。\n动作：55维；左末端执行器位姿 [7-15]，左夹爪 [16]，右末端执行器位姿 [24-32]，右夹爪 [33]，躯干末端执行器位姿 [41-49]。其余槽位均为填充。",
+    "camera_extrinsic": "astribot_head",
+    "history": "single",
+    "checkpoint_stats_embodiment": "astribot_s1",
+    "requires_action_stats": true,
+    "wire_config": {"video_action_rate": 2, "video_length": 1, "image_format": "raw"}
+  }
+}

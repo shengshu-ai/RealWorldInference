@@ -1,0 +1,98 @@
+{
+  "views": [
+    {
+      "name": "cam_high",
+      "source": "head_camera",
+      "view_id": 0,
+      "area": 120000,
+      "multiple": 16
+    },
+    {
+      "name": "cam_left_wrist",
+      "source": "left_camera",
+      "view_id": 1,
+      "area": 30000,
+      "multiple": 16
+    },
+    {
+      "name": "cam_right_wrist",
+      "source": "right_camera",
+      "view_id": 2,
+      "area": 30000,
+      "multiple": 16
+    }
+  ],
+  "latent_frames": 4,
+  "observed_frames": 1,
+  "action_steps": 24,
+  "patch_size": 1,
+  "rope_mode": "per_view",
+  "geometry_layers": [
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24
+  ],
+  "geometry_size": [
+    280,
+    504
+  ],
+  "action": {
+    "fields": [
+      {
+        "name": "left_qpos",
+        "kind": "relative",
+        "model_offset": 0,
+        "width": 6
+      },
+      {
+        "name": "left_gripper",
+        "kind": "linear",
+        "model_offset": 16,
+        "width": 1,
+        "wire_scale": 0.001,
+        "wire_clip": [
+          0,
+          0.07
+        ]
+      },
+      {
+        "name": "right_qpos",
+        "kind": "relative",
+        "model_offset": 17,
+        "width": 6
+      },
+      {
+        "name": "right_gripper",
+        "kind": "linear",
+        "model_offset": 33,
+        "width": 1,
+        "wire_scale": 0.001,
+        "wire_clip": [
+          0,
+          0.07
+        ]
+      }
+    ],
+    "normalization": "piper_action_stats.json"
+  },
+  "rwi": {
+    "state_dim": 14,
+    "action_dim": 14,
+    "state_reference": true,
+    "prompt_template": "指令：{instruction}\n本体：Bi Piper Follower。\n动作：55维；左臂关节 [0-6]（激活 [0-5]），左夹爪 [16]，右臂关节 [17-23]（激活 [17-22]），右夹爪 [33]。其余槽位均为填充。",
+    "camera_extrinsic": "none",
+    "history": "single",
+    "checkpoint_stats_embodiment": "bi_piper_follower",
+    "requires_action_stats": true,
+    "wire_config": {
+      "video_action_rate": 2,
+      "video_length": 1,
+      "image_format": "raw"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "views": [
+    {"name": "cam_high", "source": "cam_agentview_left", "view_id": 0, "area": 120000, "multiple": 16},
+    {"name": "cam_right_wrist", "source": "cam_eye_in_hand", "view_id": 1, "area": 30000, "multiple": 16},
+    {"name": "cam_side", "source": "cam_agentview_right", "view_id": 2, "area": 120000, "multiple": 16}
+  ],
+  "latent_frames": 4,
+  "observed_frames": 1,
+  "sparse_history": {"encoding": "causal_5_to_2", "frame_stride": 3},
+  "action_steps": 72,
+  "patch_size": 1,
+  "rope_mode": "per_view",
+  "geometry_layers": [10, 12, 14, 16, 18, 20, 22, 24],
+  "geometry_size": [280, 504],
+  "action": {
+    "fields": [
+      {"name": "ario_groot", "kind": "linear", "model_offset": 0, "width": 12}
+    ]
+  },
+  "rwi": {
+    "state_dim": 16,
+    "action_dim": 12,
+    "state_reference": false,
+    "prompt_template": "{instruction}",
+    "camera_extrinsic": "none",
+    "history": "sparse",
+    "requires_action_stats": false,
+    "wire_config": {"video_action_rate": 6, "video_length": -1, "image_format": "raw"}
+  }
+}

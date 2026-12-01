@@ -1,0 +1,58 @@
+# RoboCasa365 (robocasa 1.0.1) simulator config.
+#
+# Any field can be overridden per run: run_eval.sh --set key=value, or
+# controllers.simulation.get_controller("robocasa365", key=value).
+# The controller's built-in defaults equal the values below.
+
+# Optional source checkouts, put ahead of site-packages on sys.path. Leave the
+# variables unset when robocasa/robosuite are pip-installed (pip install -e).
+# robocasa 1.0.1 needs robosuite master (1.5.2); 1.5.1 lacks
+# robosuite.utils.mjcf_utils.get_elements.
+robocasa365_dir: "${ROBOCASA365_DIR}"
+robosuite_dir: "${ROBOCASA365_ROBOSUITE_DIR}"
+
+robots: "PandaOmron"
+
+# Evaluation split: pretrain | target | all.
+#   target   -> target object instances + the held-out kitchen scenes
+#   pretrain -> pretrain object instances + the large scene pool
+# create_env derives object instances and layouts/styles from this.
+split: "pretrain"
+
+# Default task set for run_eval.sh when neither --task-set nor --tasks is given.
+# A key of robocasa.utils.dataset_registry.TASK_SET_REGISTRY, e.g. target50,
+# atomic_seen, composite_seen, composite_unseen, pretrain50/100/200/300,
+# all_atomic_tasks, all_composite_tasks, all_tasks.
+task_set: "target50"
+
+# Cameras: robot0_agentview_left / robot0_agentview_right / robot0_eye_in_hand.
+camera_height: 256
+camera_width: 256
+flip_images: true                 # robosuite renders bottom-up images
+randomize_cameras: false
+
+# State layout: base_relative (16-D, official GR00T mapping) or absolute (9-D).
+proprio: "base_relative"
+
+# Fallback horizon for tasks without a registry horizon (get_task_horizon).
+max_steps: 500
+num_steps_wait: 10                # zero-action steps after reset to settle physics
+
+# Policy action layout: ario_groot (12-D) or env (raw 12-D env order, or 7-D arm
+# action padded with base_and_mode_action). control_mode < 0 keeps the arm active.
+action_type: "eef"
+action_layout: "ario_groot"
+base_and_mode_action: [0.0, 0.0, 0.0, 0.0, -1.0]
+
+# The env is seeded once per task; each reset() draws the next layout/style from
+# the env rng, so episode sequences are reproducible.
+deterministic: true
+seed: 195
+
+# Rebuild the env every episode instead of once per task (slower escape hatch).
+rebuild_env_each_episode: false
+
+# Simulation executor. `observation` keys override the policy's WireConfig
+# (video_action_rate, video_length, image_format, jpeg_quality).
+executor:
+  observation: {}

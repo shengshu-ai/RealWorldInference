@@ -1,0 +1,18 @@
+# RoboTwin 2.0 simulator controller config.
+# Any field can be overridden with `--set key=value` (worker / run_eval.sh).
+
+# RoboTwin 2.0 checkout (contains envs/, task_config/, assets/).
+robotwin_dir: "${ROBOTWIN_DIR}"
+# Name of a file in ${ROBOTWIN_DIR}/task_config/ without the .yml suffix,
+# e.g. demo_clean or demo_randomized.
+task_config: "demo_clean"
+# "qpos" (14-D joint targets) or "eef" (16-D OpenCV-axis end-effector poses).
+action_type: "qpos"
+# Instruction split from RoboTwin's instruction generator: "seen" or "unseen".
+instruction_type: "seen"
+# Index into the generated instruction list; null picks one at random.
+instruction_index: 0
+# First seed tried for each task; every expert check consumes one seed.
+base_seed: 100000
+# Give up a reset after this many rejected expert seeds; null retries forever.
+expert_max_seed_attempts: null

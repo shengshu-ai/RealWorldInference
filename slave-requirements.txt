@@ -1,0 +1,5 @@
+numpy<2,>=1.24
+opencv-python-headless
+websockets
+pyyaml
+scipy

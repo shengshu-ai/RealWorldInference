@@ -1,0 +1,15 @@
+# Extra packages for a simulator's own Python environment (RoboTwin, RoboCasa365).
+#
+# The simulation worker runs inside the simulator environment, next to the
+# simulator, and imports a small part of this repository through PYTHONPATH
+# (run_eval.sh sets it; nothing is pip-installed from this repo). Install the
+# simulator first by following its upstream instructions, then:
+#
+#     pip install -r controllers/simulation/requirements.txt
+#
+# The worker also imports numpy and cv2. They are not listed here on purpose:
+# every supported simulator already installs them and pins numpy itself
+# (RoboCasa365 requires numpy==2.2.5), so reinstalling them could break it.
+# Tested with 15.0.1 and 16.0; widen the range after testing a new major version.
+websockets>=15,<17
+pyyaml

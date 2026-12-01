@@ -1,0 +1,108 @@
+# Astribot S1 Controller config
+# The slave supplies action_type from its controller.action_type setting.
+
+image_width: 640
+image_height: 480
+
+# SDK control frequency (Hz) — must match Astribot(freq=...)
+control_freq: 250.0
+
+# RWI camera keys used by the pipeline
+cameras:
+  - head_camera
+  - left_camera
+  - right_camera
+
+# RWI camera key → SDK camera name; every enabled camera requires a mapping.
+camera_map:
+  head_camera: "head_rgbd"
+  left_camera: "left_wrist_rgbd"
+  right_camera: "right_wrist_rgbd"
+  torso_camera: "torso_rgbd"  # Used when use_cam_torso is enabled.
+
+# Camera timestamp checks.
+head_camera_key: "head_camera"
+camera_frame_gap_warning_threshold: 0.1
+camera_sync_warning_threshold: 0.05
+
+# The controller samples joint and end-effector states continuously.
+# Recordings read these samples from the observation cache.
+observation:
+  sample_hz: 10
+
+# Final absolute-qpos safety limits. The 20 mechanical-joint limits below
+# follow astribot_whole_body_with_head.urdf; gripper limits use SDK-native
+# units because the grippers are not represented as movable joints in that URDF.
+# Layout: torso(4) + head(2) + armL(7) + gripL(1) + armR(7) + gripR(1).
+qpos_limits:
+  enabled: true
+  dim: 22
+  source_urdf: "astribot_whole_body_with_head.urdf"
+  # Clamp logs are aggregated globally by severity, at most one warning and
+  # one large-violation alarm during each interval.
+  warning_interval_s: 10.0
+  joints:
+    - {index: 0,  name: astribot_torso_joint_1,    unit: rad,        lower:  0.0,  upper:  1.4,  large_excess: 0.10}
+    - {index: 1,  name: astribot_torso_joint_2,    unit: rad,        lower: -2.3,  upper:  0.0,  large_excess: 0.10}
+    - {index: 2,  name: astribot_torso_joint_3,    unit: rad,        lower:  0.0,  upper:  2.3,  large_excess: 0.10}
+    - {index: 3,  name: astribot_torso_joint_4,    unit: rad,        lower: -1.5,  upper:  1.5,  large_excess: 0.10}
+    - {index: 4,  name: astribot_head_joint_1,     unit: rad,        lower: -1.57, upper:  1.57, large_excess: 0.10}
+    - {index: 5,  name: astribot_head_joint_2,     unit: rad,        lower: -1.22, upper:  1.22, large_excess: 0.10}
+    - {index: 6,  name: astribot_arm_left_joint_1, unit: rad,        lower: -3.0,  upper:  3.0,  large_excess: 0.10}
+    - {index: 7,  name: astribot_arm_left_joint_2, unit: rad,        lower: -1.4,  upper:  0.4,  large_excess: 0.10}
+    - {index: 8,  name: astribot_arm_left_joint_3, unit: rad,        lower: -3.0,  upper:  1.4,  large_excess: 0.10}
+    - {index: 9,  name: astribot_arm_left_joint_4, unit: rad,        lower:  0.0,  upper:  2.4,  large_excess: 0.10}
+    - {index: 10, name: astribot_arm_left_joint_5, unit: rad,        lower: -2.0,  upper:  2.0,  large_excess: 0.10}
+    - {index: 11, name: astribot_arm_left_joint_6, unit: rad,        lower: -0.6,  upper:  0.6,  large_excess: 0.10}
+    - {index: 12, name: astribot_arm_left_joint_7, unit: rad,        lower: -1.4,  upper:  1.4,  large_excess: 0.10}
+    - {index: 13, name: gripper_left,               unit: sdk_native, lower: -0.3,  upper: 100.0,  large_excess: 5.0}
+    - {index: 14, name: astribot_arm_right_joint_1, unit: rad,        lower: -3.0,  upper:  3.0,  large_excess: 0.10}
+    - {index: 15, name: astribot_arm_right_joint_2, unit: rad,        lower: -1.4,  upper:  0.4,  large_excess: 0.10}
+    - {index: 16, name: astribot_arm_right_joint_3, unit: rad,        lower: -1.4,  upper:  3.0,  large_excess: 0.10}
+    - {index: 17, name: astribot_arm_right_joint_4, unit: rad,        lower:  0.0,  upper:  2.4,  large_excess: 0.10}
+    - {index: 18, name: astribot_arm_right_joint_5, unit: rad,        lower: -2.0,  upper:  2.0,  large_excess: 0.10}
+    - {index: 19, name: astribot_arm_right_joint_6, unit: rad,        lower: -0.6,  upper:  0.6,  large_excess: 0.10}
+    - {index: 20, name: astribot_arm_right_joint_7, unit: rad,        lower: -1.4,  upper:  1.4,  large_excess: 0.10}
+    - {index: 21, name: gripper_right,              unit: sdk_native, lower: -0.3,  upper: 100.0,  large_excess: 5.0}
+
+# State and action layouts defined in data_wrapper.py:
+#   QPOS_DIM = 22: torso(4)+head(2)+arm_l(7)+grip_l(1)+arm_r(7)+grip_r(1)
+#   ROBOT_EEF_DIM = 25: legacy torso_EEF(7)+head(2)+armL(8)+armR(8)
+#   MIXED_EEF_DIM = 22: torso_qpos(4)+head(2)+armL(8)+armR(8)
+#   URDF_DIM = 20: torso(4)+head(2)+arm_l(7)+arm_r(7)     [excludes grippers]
+
+reset:
+  enabled: true
+  # SDK-native frame and gripper units; controller applies the configured
+  # policy-frame/gripper conversion. The standalone reset script uses it directly.
+  # Source: frame 0 of the XC03 spatial ability benchmark recording matching
+  # xingchen3_202606101642_Bench_XC03_*_260610_01_episode_8
+  # (eef_torso_xyzw, head, eef_left_xyzw, gripper_cmd, eef_right_xyzw).
+  # Order: torso(7), head(2), left arm(7), left gripper(1),
+  #        right arm(7), right gripper(1).
+  eef_pose:
+    - 0.024954632
+    - -0.000001175
+    - 1.217389584
+    - 0.001060143
+    - 0.033611171
+    - 0.031456970
+    - 0.998939276
+    - -0.021572361
+    - 0.789694667
+    - 0.417485535
+    - 0.240859389
+    - 0.933665216
+    - -0.010068776
+    - 0.042527996
+    - 0.678700566
+    - 0.733113587
+    - -0.325176746
+    - 0.425249636
+    - -0.218729138
+    - 0.968368769
+    - 0.006626566
+    - 0.007482926
+    - 0.729438961
+    - 0.683972895
+    - -0.032020640

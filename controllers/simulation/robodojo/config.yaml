@@ -1,0 +1,34 @@
+# RoboDojo bridge defaults. Paths come from the environment only.
+# run_eval.sh reads only action_type; the other values document its defaults.
+robodojo_root: "${ROBODOJO_ROOT}"
+robodojo_sim_env: "${ROBODOJO_SIM_ENV}"
+
+env_cfg: "arx_x5"
+# Default for run_eval.sh when --action-type is not given.
+action_type: "joint"
+
+# RoboDojo observation camera name -> RWI policy view name.
+view_mapping:
+  cam_head: "cam_high"
+  cam_left_wrist: "cam_left_wrist"
+  cam_right_wrist: "cam_right_wrist"
+
+# RWI policy servers (one per environment) and RoboDojo bridge servers
+# (one per Isaac client worker).
+policy_base_port: 8765
+bridge_base_port: 19000
+result_root: "outputs/robodojo"
+
+# Official leaderboard protocol: 42 evaluation tasks and 2,100 episodes per
+# seed. Generalization tasks run 25 standard + 25 "_random" episodes; the
+# headline score is the mean over the five capability dimensions.
+evaluation:
+  protocol: "official"
+  canonical_tasks: 42
+  episodes_per_task: 50
+  dimensions: ["generalization", "open", "precision", "long-horizon", "memory"]
+  generalization:
+    tasks: 12
+    standard_episodes: 25
+    random_episodes: 25
+  aggregation: "mean_of_five_dimensions"

@@ -1,0 +1,35 @@
+{
+  "views": [
+    {"name": "cam_high", "view_id": 0, "area": 120000, "multiple": 16},
+    {"name": "cam_left_wrist", "view_id": 1, "area": 30000, "multiple": 16},
+    {"name": "cam_right_wrist", "view_id": 2, "area": 30000, "multiple": 16}
+  ],
+  "latent_frames": 3,
+  "observed_frames": 1,
+  "sparse_history": {"encoding": "causal_9_to_3", "frame_stride": 16},
+  "action_steps": 32,
+  "patch_size": 1,
+  "rope_mode": "per_view",
+  "geometry_layers": [10, 12, 14, 16, 18, 20, 22, 24],
+  "geometry_size": [280, 504],
+  "action": {
+    "fields": [
+      {"name": "left_qpos", "kind": "linear", "model_offset": 0, "width": 6},
+      {"name": "left_gripper", "kind": "linear", "model_offset": 16, "width": 1},
+      {"name": "right_qpos", "kind": "linear", "model_offset": 17, "width": 6},
+      {"name": "right_gripper", "kind": "linear", "model_offset": 33, "width": 1}
+    ],
+    "prediction_only_indices": [7, 8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+    "absolute_prediction_only_indices": [7, 8, 9, 10, 11, 12, 13, 14, 15, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+  },
+  "rwi": {
+    "state_dim": 14,
+    "action_dim": 14,
+    "state_reference": false,
+    "prompt_template": "指令：{instruction}\n本体：Arx X5。\n动作：55维；左臂关节 [0-6]（激活 [0-5]），左末端执行器位姿 [7-15]，左夹爪 [16]，右臂关节 [17-23]（激活 [17-22]），右末端执行器位姿 [24-32]，右夹爪 [33]。其余槽位均为填充。",
+    "camera_extrinsic": "none",
+    "history": "sparse",
+    "requires_action_stats": true,
+    "wire_config": {"video_action_rate": 1, "video_length": -1, "image_format": "raw"}
+  }
+}

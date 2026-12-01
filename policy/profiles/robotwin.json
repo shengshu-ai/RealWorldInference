@@ -1,0 +1,39 @@
+{
+  "views": [
+    {"name": "cam_high", "view_id": 0, "area": 120000, "multiple": 16},
+    {"name": "cam_left_wrist", "view_id": 1, "area": 30000, "multiple": 16},
+    {"name": "cam_right_wrist", "view_id": 2, "area": 30000, "multiple": 16}
+  ],
+  "latent_frames": 4,
+  "observed_frames": 1,
+  "action_steps": 24,
+  "patch_size": 1,
+  "rope_mode": "per_view",
+  "geometry_layers": [10, 12, 14, 16, 18, 20, 22, 24],
+  "geometry_size": [280, 504],
+  "action": {
+    "fields": [
+      {"name": "left_eef", "kind": "eef_camera", "model_offset": 7},
+      {"name": "left_gripper", "kind": "linear", "model_offset": 16, "width": 1},
+      {"name": "right_eef", "kind": "eef_camera", "model_offset": 24},
+      {"name": "right_gripper", "kind": "linear", "model_offset": 33, "width": 1}
+    ],
+    "normalization": {
+      "file": "rw_n2_q1.json",
+      "embodiment": "aloha_agilex",
+      "quantile": "q99",
+      "epsilon": 0.001,
+      "clip": [-5, 5]
+    }
+  },
+  "rwi": {
+    "state_dim": 16,
+    "action_dim": 16,
+    "state_reference": true,
+    "prompt_template": "{instruction}",
+    "camera_extrinsic": "observation",
+    "history": "single",
+    "requires_action_stats": false,
+    "wire_config": {"video_action_rate": 2, "video_length": 1, "image_format": "raw"}
+  }
+}
